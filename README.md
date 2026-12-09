@@ -6,13 +6,12 @@ A BepInEx 5 mod for the roguelike extraction FPS **SULFUR**. Newly generated hea
 
 - **SULFUR on Steam for Windows** and **BepInEx 5 for Unity Mono (x64)**. The [SULFUR BepInEx pack](https://thunderstore.io/c/sulfur/p/BepInEx/BepInExPack) includes HarmonyX.
 - **Optional** [Weapon Tiers 1.2.0](https://thunderstore.io/c/sulfur/p/Pseudonym_Tim/Weapon_Tiers/v/1.2.0/) adds Sulfurium Tincture. With both mods installed, a tincture can upgrade armor by one tier.
-- **Build only** A .NET SDK and your local SULFUR and BepInEx files. The project was built with the .NET 10 SDK and targets `netstandard2.1`.
 
 ## Installation
 
 1. Install BepInEx 5 and start SULFUR once to check that the loader runs.
-2. Get `SulfurArmorTiers.dll` by following [Build from source](#build-from-source).
-3. Copy the DLL into `BepInEx/plugins/SulfurArmorTiers/` in your SULFUR installation. If you use a mod manager, use the same path inside the active profile and choose the manager's modded launch option.
+2. Download `SulfurArmorTiers.dll` under Assets on the [latest release](https://github.com/DeCeGeile/sulfur-armor-tiers/releases/latest).
+3. Copy the DLL into `BepInEx/plugins/SulfurArmorTiers/` in your SULFUR installation. If you use a mod manager, use the same path inside the active profile and choose the manager's modded launch option. To update, replace the previous DLL.
 4. Launch the game. `BepInEx/LogOutput.log` should contain `Armor tiers loaded.` If Weapon Tiers is active, look for `Sulfurium Tincture compatibility enabled.`
 
 ## Tiers and stats
@@ -40,22 +39,6 @@ With Weapon Tiers installed, drag a Sulfurium Tincture onto your own armor in th
 The first launch creates `BepInEx/config/local.sulfur.armortiers.cfg`. Set `Weights` under `[Drops]` to five comma-separated relative weights in Standard-to-Holy order. Restart the game after changing them.
 
 A tier is saved with each armor piece and follows it through equipping, stashing, selling, and dropping. Armor without a saved tier starts at Standard. Existing tiered armor picks up updated bonuses when loaded. Keep the plugin installed when loading and saving a run whose armor tiers you want to retain.
-
-## Build from source
-
-From the repository root, run the Release build in PowerShell.
-
-```powershell
-dotnet build .\SulfurArmorTiers\SulfurArmorTiers.csproj -c Release
-```
-
-The project defaults to the standard Steam library. For a different library, pass the path to the folder containing `Sulfur.exe`.
-
-```powershell
-dotnet build .\SulfurArmorTiers\SulfurArmorTiers.csproj -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\SULFUR"
-```
-
-Set `-p:BepInExDir="...\BepInEx"` if BepInEx is in a separate profile. The build uses references from `Sulfur_Data/Managed` and `BepInEx/core`, and copies the finished plugin to `latest/SulfurArmorTiers.dll`.
 
 ## Source map
 
